@@ -1,2 +1,4 @@
 # Nao levar ambiente virtual de desenvolvimento para o repositório
+.env
 .venv/
+__pycache__/

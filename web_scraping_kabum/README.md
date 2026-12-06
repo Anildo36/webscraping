@@ -10,9 +10,10 @@ web_scraping_kabum/
 ├── main.py
 ├── requirements.txt
 ├── README.md
-└── data/
-    ├── produtos.csv
-    └── demo_categoria.html
+├── data/
+│   └── produtos.csv
+└── demo/
+    └── categoria.html
 ```
 
 ## 1. Preparar o ambiente
@@ -37,15 +38,21 @@ pip install -r requirements.txt
 
 ## 2. Executar a coleta
 
-Copie a URL de uma página de categoria que possa ser acessada publicamente e execute:
+Sem argumentos, o script coleta a categoria Computadores:
+
+```bash
+python main.py
+```
+
+Para escolher outra página de categoria acessível publicamente, informe a URL
+e o nome da categoria:
 
 ```bash
 python main.py --url "https://www.kabum.com.br/" --categoria "categoria escolhida"
 ```
 
-O endereço acima é apenas um exemplo de formato. Substitua-o pela URL real
-da categoria que deseja estudar. O script consulta uma página por execução
-e aguarda pelo menos 3 segundos antes de encerrar a requisição.
+O script consulta uma página por execução e aguarda pelo menos 3 segundos
+antes de encerrar a requisição.
 
 ## 3. Testar sem acessar o site
 
@@ -53,7 +60,7 @@ O HTML de demonstração permite verificar o funcionamento mesmo se o site
 não entregar os produtos no HTML inicial:
 
 ```bash
-python main.py --html-local data/demo_categoria.html --categoria "periféricos"
+python main.py --html-local demo/categoria.html --categoria "periféricos"
 ```
 
 O resultado será gravado em `data/produtos.csv`.
